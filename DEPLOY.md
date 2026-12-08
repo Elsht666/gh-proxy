@@ -2,6 +2,16 @@
 
 基于 `hunshcn/gh-proxy`（MIT License）改造：去掉 GitHub 域名限制，任意直链都能代理，完整透传 Range 分段，可配合 aria2 多线程 / 断点续传下载大文件。
 
+## 当前部署状态（2026-12-08）
+
+- **Worker 已上线**：`https://gh-proxy-universal.y22558800-2023.workers.dev`
+- **GitHub fork 已建**：`https://github.com/Elsht666/gh-proxy`（main 分支已推送改造代码，不含 workflow）
+- **Actions Secrets 已配置**：`CLOUDFLARE_API_TOKEN`、`CLOUDFLARE_ACCOUNT_ID` 已用 sealed box 加密写入
+- **待完成 1**：GitHub 令牌补 `workflow` scope 后推送 `.github/workflows/deploy.yml`（已暂存，一条命令即可）
+- **待完成 2**：在 Cloudflare 控制台给 Worker 绑定自有域名
+- **待完成 3**：在你本机运行 `.\verify.ps1` 确认目标直链返回 206
+- **安全**：三个令牌曾明文出现在对话中，完成后请立刻在 CF 与 GitHub 后台 revoke；`.env.local` 已被 git 忽略，不会入库
+
 ## 一、这个 Worker 做什么
 
 - 把任意 `http(s)` 直链原样拼在你的域名后面，由 Cloudflare 边缘节点转发
