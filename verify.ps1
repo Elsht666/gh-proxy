@@ -1,10 +1,10 @@
 # Verify Range support of the built Worker (run on your own machine)
 # Windows PowerShell 5.1 compatible: forces TLS 1.2 and uses HttpWebRequest.AddRange,
 # because Invoke-WebRequest cannot set the restricted "Range" header in PS 5.1.
-# Usage: .\verify.ps1 [-TestUrl "original-direct-url"] [-Worker "https://elsht.cc.cd"]
+# Usage: .\verify.ps1 [-TestUrl "original-direct-url"] [-Worker "https://gh.dnld.de5.net"]
 
 param(
-    [string]$Worker = "https://elsht.cc.cd",
+    [string]$Worker = "https://gh.dnld.de5.net",
     [string]$TestUrl = "https://github.com/git/git/archive/refs/heads/master.zip"
 )
 

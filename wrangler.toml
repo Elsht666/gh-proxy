@@ -5,10 +5,9 @@ compatibility_date = "2026-12-08"
 # 不需要 R2 / KV / D1 —— 这是纯流式反代，不落盘。
 # workers.dev 子域名默认自动分配，形如 https://gh-proxy-universal.<你的账号>.workers.dev
 
-# 若要绑定自己的域名，两种方法二选一：
-# 方法 A：在 Cloudflare 控制台 Workers & Pages → 你的 Worker → Settings → Triggers → Custom Domains 里添加，
-#         不需要改这个文件。
-# 方法 B：用 routes（下面取消注释并改成你的域名，需该域名已托管在 Cloudflare）：
-# [[routes]]
-# pattern = "gh.你的域名/*"
-# zone_name = "你的域名"
+# 自定义域名绑定（wrangler 部署时自动创建，无需在控制台手动添加）
+# .cc.cd 后缀在当前网络 TLS 握手被重置，改用 .de5.net
+[[routes]]
+pattern = "gh.dnld.de5.net"
+custom_domain = true
+zone_id = "95f0ef67b8bdee2c96b3a67c27d1e06f"

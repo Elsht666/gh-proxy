@@ -3,7 +3,7 @@
 # It asks for the direct link and output name, then calls aria2c.
 # Windows PowerShell 5.1 compatible (ASCII only).
 
-$Worker = "https://elsht.cc.cd"
+$Worker = "https://gh.dnld.de5.net"
 
 Write-Host "============================================================"
 Write-Host " Multi-thread downloader via $Worker"
